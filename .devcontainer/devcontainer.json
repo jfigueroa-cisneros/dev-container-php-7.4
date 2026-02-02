@@ -26,5 +26,6 @@
     "8025": {
       "label": "Mailpit Web UI"
     }
-  }
+  },
+  "postCreateCommand": "sudo chgrp -R www-data ./ && sudo chmod -R 775 ./"
 }
