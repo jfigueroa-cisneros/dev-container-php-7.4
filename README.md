@@ -7,7 +7,6 @@ A complete development environment for PHP 7.4 projects with Apache, MySQL, and 
 - **PHP 7.4** - Latest PHP 7.4 runtime
 - **Apache 2.4** - Web server with HTTP/HTTPS support
 - **MySQL** - Relational database (via Docker Compose)
-- **Mailpit** - Local email testing and debugging
 - **Composer** - PHP dependency manager
 - **Ubuntu-based** - Linux environment for consistent development
 
@@ -32,7 +31,6 @@ Once the container is running:
 
 - **HTTP**: http://localhost:81
 - **HTTPS**: https://localhost:82
-- **Mailpit Web UI**: http://localhost:8025 (for email testing)
 
 ## Port Mapping
 
@@ -40,8 +38,6 @@ Once the container is running:
 |---------|-----------------|-----------|---------|
 | Apache HTTP | 80 | 81 | Web server (HTTP) |
 | Apache HTTPS | 443 | 82 | Web server (HTTPS) |
-| Mailpit SMTP | 1025 | 1025 | Email capture |
-| Mailpit Web | 8025 | 8025 | Email UI |
 
 ## Configuration Files
 
@@ -71,10 +67,6 @@ composer update
 The MySQL service is defined in `docker-compose.yml`. Connection details:
 - Use the service name `mysql` as the host when connecting from the container
 - Or use `localhost` with port mapping if connecting from host
-
-### Email Testing
-
-Navigate to http://localhost:8025 to view all emails sent during development. Configure your application to send to `mailpit:1025` for SMTP.
 
 ## Environment Variables
 

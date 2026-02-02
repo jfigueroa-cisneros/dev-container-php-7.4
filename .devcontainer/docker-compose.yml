@@ -19,10 +19,3 @@ services:
           memory: 4G
         reservations:
           memory: 2G
-
-  mailpit:
-    image: axllent/mailpit:latest
-    restart: unless-stopped
-    ports:
-      - "1025:1025"
-      - "8025:8025"

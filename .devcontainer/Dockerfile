@@ -21,9 +21,6 @@ RUN echo "memory_limit = 2G" >> /usr/local/etc/php/php.ini-development \
     && echo "memory_limit = 2G" >> /usr/local/etc/php/php.ini-production \
     && echo "memory_limit = 2G" | tee /usr/local/etc/php/conf.d/memory-limit.ini
 
-# Install Mailpit for local mail testing
-RUN curl -sL https://github.com/axllent/mailpit/releases/download/v1.21.0/mailpit-linux-amd64.tar.gz | tar -xz -C /usr/local/bin
-
 # Node (LTS) for frontend tooling (optional but useful for Laravel)
 RUN curl -fsSL https://deb.nodesource.com/setup_lts.x | bash - \
     && apt-get update \
@@ -60,4 +57,4 @@ ENV PATH="/home/vscode/.local/bin:/home/vscode/.composer/vendor/bin:${PATH}"
 
 ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
 
-EXPOSE 80 443 1025 8025
+EXPOSE 80 443
