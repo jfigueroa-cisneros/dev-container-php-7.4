@@ -19,3 +19,7 @@ services:
           memory: 4G
         reservations:
           memory: 2G
+networks:
+  default:
+    name: shared-services
+    external: true
